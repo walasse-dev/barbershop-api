@@ -2,12 +2,13 @@ package io.github.walasse_dev.barbershop_api.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
+import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @MappedSuperclass
-@NoArgsConstructor
-@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Getter
 public abstract class Person {
 
     @Id
@@ -25,4 +26,10 @@ public abstract class Person {
     @NotBlank(message = "E-mail is required")
     @Column(unique = true)
     private String email;
+
+    protected Person(String name, String phone, String email) {
+        this.name = name;
+        this.phone = phone;
+        this.email = email;
+    }
 }

@@ -1,4 +1,5 @@
 HELP.md
+CHECKLIST.md
 target/
 .mvn/
 !**/src/main/**/target/

@@ -228,24 +228,6 @@ em uma etapa posterior.
 Os exemplos de requisições, respostas e erros serão adicionados conforme
 as funcionalidades forem implementadas.
 
-## Acompanhamento do desenvolvimento
-
-O planejamento detalhado está disponível em [CHECKLIST.md](./CHECKLIST.md).
-
-Etapas principais:
-
-- [ ] Configuração do projeto e do MySQL.
-- [ ] Cadastros de clientes, barbeiros e serviços.
-- [ ] Especialidades e jornadas de trabalho.
-- [ ] Agendamentos e disponibilidade.
-- [ ] Pagamentos.
-- [ ] Estoque e consumo.
-- [ ] Fidelidade, comissões e relatórios.
-- [ ] Autenticação e autorização.
-- [ ] Automação e preparação da primeira versão.
-
-Os testes e a documentação serão desenvolvidos junto de cada etapa.
-
 ## Escopo inicial
 
 A primeira versão será voltada para uma única barbearia.

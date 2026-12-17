@@ -41,44 +41,43 @@ pagamentos e estoque de uma barbearia.
 - [x] Conferir se a IDE está utilizando o JDK correto.
 - [x] Conferir se o Maven consegue resolver as dependências.
 - [x] Executar a aplicação inicialmente.
-- [x] Manter os arquivos do Maven Wrapper no repositório.
 >
 > OBS: se a aplicação não iniciar por falta de configuração do banco,
 > deve-se configurar a conexão nas próximas etapas.
 
 ## 3. Organização dos pacotes
 
-- [ ] Criar o pacote `controller`.
-- [ ] Criar o pacote `dto`.
-- [ ] Criar o pacote `entity`.
-- [ ] Criar o pacote `repository`.
-- [ ] Criar o pacote `service`.
-- [ ] Criar o pacote `exception`.
-- [ ] Criar o pacote `enums`.
-- [ ] Criar o pacote `config`.
-- [ ] Separar DTOs de entrada e saída.
-- [ ] Manter a classe principal acima dos demais pacotes.
-- [ ] Evitar colocar regras de negócio nos controllers.
-- [ ] Evitar retornar entidades JPA diretamente nos endpoints.
-- [ ] Evitar criar classes genéricas antes de existir uma necessidade concreta.
+- [x] Criar o pacote `controller`.
+- [x] Criar o pacote `dto`.
+- [x] Criar o pacote `entity`.
+- [x] Criar o pacote `repository`.
+- [x] Criar o pacote `service`.
+- [x] Criar o pacote `exception`.
+- [x] Criar o pacote `enums`.
+- [x] Criar o pacote `config`.
+- [x] Separar DTOs de entrada e saída.
+- [x] Manter a classe principal acima dos demais pacotes.
+- [x] Evitar colocar regras de negócio nos controllers.
+- [x] Evitar retornar entidades JPA diretamente nos endpoints.
+- [x] Evitar criar classes genéricas antes de existir uma necessidade concreta.
 
 ## 4. Configuração do MySQL
 
-- [ ] Instalar o MySQL ou executá-lo em um container.
-- [ ] Criar o banco `barbershop`.
-- [ ] Criar um usuário específico para a aplicação.
-- [ ] Conceder ao usuário as permissões necessárias.
-- [ ] Configurar a URL JDBC do MySQL.
-- [ ] Configurar o usuário do banco.
-- [ ] Configurar a senha do banco.
-- [ ] Utilizar variáveis de ambiente para credenciais.
-- [ ] Conferir a conexão da aplicação com o MySQL.
-- [ ] Definir a estratégia de criação e atualização das tabelas.
-- [ ] Desabilitar Open Session in View com `spring.jpa.open-in-view=false`.
-- [ ] Habilitar logs SQL apenas quando forem úteis no desenvolvimento.
-- [ ] Criar uma configuração específica para testes.
-- [ ] Não utilizar o banco de desenvolvimento nos testes automatizados.
-- [ ] Não versionar senhas ou credenciais reais.
+- [x] Instalar o MySQL ou executá-lo em um container.
+- [x] Criar o banco `barbershop`.
+- [x] Criar um usuário específico para a aplicação.
+- [x] Conceder ao usuário as permissões necessárias.
+- [x] Configurar a URL JDBC do MySQL.
+- [x] Configurar o usuário do banco.
+- [x] Configurar a senha do banco.
+- [x] Utilizar variáveis de ambiente para credenciais.
+- [x] Conferir a conexão da aplicação com o MySQL.
+- [x] Definir a estratégia de criação e atualização das tabelas.
+- [x] Desabilitar Open Session in View com `spring.jpa.open-in-view=false`.
+- [x] Habilitar logs SQL apenas quando forem úteis no desenvolvimento.
+- [x] Criar uma configuração específica para testes.
+- [x] Não utilizar o banco de desenvolvimento nos testes automatizados.
+- [x] Não versionar senhas ou credenciais reais.
 
 > OBS: uma URL básica segue o formato:
 > `jdbc:mysql://localhost:3306/barbershop`
@@ -89,17 +88,17 @@ pagamentos e estoque de uma barbearia.
 
 ## 5. Decisões de modelagem
 
-- [ ] Revisar o diagrama de classes.
-- [ ] Definir a estratégia de geração dos identificadores.
-- [ ] Utilizar a mesma estratégia de identificadores nas entidades.
-- [ ] Utilizar `BigDecimal` para valores monetários.
-- [ ] Definir precisão e escala das colunas monetárias.
-- [ ] Utilizar `LocalDate` para datas sem horário.
-- [ ] Utilizar `LocalTime` para horários sem data.
-- [ ] Utilizar `LocalDateTime` para os horários locais dos agendamentos.
-- [ ] Documentar o fuso horário adotado pela barbearia.
+- [x] Revisar o diagrama de classes.
+- [x] Definir a estratégia de geração dos identificadores.
+- [x] Utilizar a mesma estratégia de identificadores nas entidades.
+- [x] Utilizar `BigDecimal` para valores monetários.
+- [x] Definir precisão e escala das colunas monetárias.
+- [x] Utilizar `LocalDate` para datas sem horário.
+- [x] Utilizar `LocalTime` para horários sem data.
+- [x] Utilizar `LocalDateTime` para os horários locais dos agendamentos.
+- [x] Documentar o fuso horário adotado pela barbearia.
 - [ ] Persistir enums como texto com `EnumType.STRING`.
-- [ ] Definir os campos obrigatórios de cada entidade.
+- [x] Definir os campos obrigatórios de cada entidade.
 - [ ] Definir limites de tamanho para campos de texto.
 - [ ] Definir quais dados precisam ser únicos.
 - [ ] Criar restrições correspondentes no banco.
@@ -120,15 +119,15 @@ pagamentos e estoque de uma barbearia.
 
 ### Cliente
 
-- [ ] Criar a entidade `Cliente`.
-- [ ] Adicionar identificador.
-- [ ] Adicionar nome.
-- [ ] Adicionar telefone.
-- [ ] Adicionar email.
-- [ ] Adicionar data de cadastro.
-- [ ] Adicionar pontos de fidelidade.
-- [ ] Adicionar indicador de cadastro ativo.
-- [ ] Inicializar os pontos de fidelidade com zero.
+- [x] Criar a entidade `Cliente`.
+- [x] Adicionar identificador.
+- [x] Adicionar nome.
+- [x] Adicionar telefone.
+- [x] Adicionar email.
+- [x] Adicionar data de cadastro.
+- [x] Adicionar pontos de fidelidade.
+- [x] Adicionar indicador de cadastro ativo.
+- [x] Inicializar os pontos de fidelidade com zero.
 - [ ] Criar métodos para adicionar e resgatar pontos.
 - [ ] Impedir que os pontos fiquem negativos.
 

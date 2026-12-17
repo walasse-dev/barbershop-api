@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: barbershop-api
+  datasource:
+    url: jdbc:mysql://localhost:3306/barbershop-test?createDatabaseIfNotExist=true
+    username: ${DATABASE_TEST_USERNAME}
+    password: ${DATABASE_TEST_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false

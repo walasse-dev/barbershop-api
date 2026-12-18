@@ -48,4 +48,16 @@ public class CustomerController {
     ) {
         return ResponseEntity.ok(customerService.update(id, customerRequestDto));
     }
+
+    @PatchMapping("/{id}/deactivate")
+    public ResponseEntity<Void> deactivate(@PathVariable Long id) {
+        customerService.deactivate(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/activate")
+    public ResponseEntity<Void> activate(@PathVariable Long id) {
+        customerService.activate(id);
+        return ResponseEntity.noContent().build();
+    }
 }

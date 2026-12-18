@@ -8,6 +8,7 @@ public record CustomerResponseDTO(
         String phone,
         String email,
         LocalDate registrationDate,
-        int loyaltyPoints
-) {
+        int loyaltyPoints,
+        boolean active
+        ) {
 }

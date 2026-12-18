@@ -79,6 +79,22 @@ public class CustomerService {
         return customerToResponse(customer);
     }
 
+    public void deactivate(Long id) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("User with ID " + id + " not found"));
+
+        customer.setActive(false);
+        customerRepository.save(customer);
+    }
+
+    public void activate(Long id) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("User with ID " + id + " not found"));
+
+        customer.setActive(true);
+        customerRepository.save(customer);
+    }
+
     private CustomerResponseDTO customerToResponse(Customer customer) {
         return new CustomerResponseDTO(
                 customer.getId(),
@@ -86,7 +102,8 @@ public class CustomerService {
                 customer.getPhone(),
                 customer.getEmail(),
                 customer.getRegistrationDate(),
-                customer.getLoyaltyPoints()
-        );
+                customer.getLoyaltyPoints(),
+                customer.isActive()
+                );
     }
 }

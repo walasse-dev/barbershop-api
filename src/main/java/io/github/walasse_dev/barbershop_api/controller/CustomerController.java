@@ -41,5 +41,11 @@ public class CustomerController {
         return customerService.findAll(name, pageable);
     }
 
-
+    @PutMapping("/{id}")
+    public ResponseEntity<CustomerResponseDTO> update(
+            @PathVariable Long id,
+            @Valid @RequestBody CustomerRequestDto customerRequestDto
+    ) {
+        return ResponseEntity.ok(customerService.update(id, customerRequestDto));
+    }
 }

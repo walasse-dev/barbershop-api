@@ -4,6 +4,7 @@ import io.github.walasse_dev.barbershop_api.dto.request.CustomerRequestDto;
 import io.github.walasse_dev.barbershop_api.dto.response.CustomerResponseDTO;
 import io.github.walasse_dev.barbershop_api.entity.Customer;
 import io.github.walasse_dev.barbershop_api.exception.BadRequestException;
+import io.github.walasse_dev.barbershop_api.exception.ConflictException;
 import io.github.walasse_dev.barbershop_api.exception.NotFoundException;
 import io.github.walasse_dev.barbershop_api.repository.ICustomerRepository;
 import lombok.RequiredArgsConstructor;
@@ -33,27 +34,52 @@ public class CustomerService {
 
         customerRepository.save(customer);
 
-        return toResponse(customer);
+        return customerToResponse(customer);
     }
 
     public CustomerResponseDTO findById(Long id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("User with ID " + id + " not found"));
 
-        return toResponse(customer);
+        return customerToResponse(customer);
     }
 
     public Page<CustomerResponseDTO> findAll(String name, Pageable pageable) {
         if (name == null || name.isBlank()) {
             return customerRepository.findAll(pageable)
-                    .map(this::toResponse);
+                    .map(this::customerToResponse);
         }
 
         return customerRepository.findAllByNameContainingIgnoreCase(name.strip(), pageable)
-                .map(this::toResponse);
+                .map(this::customerToResponse);
     }
 
-    private CustomerResponseDTO toResponse(Customer customer) {
+    public CustomerResponseDTO update(Long id, CustomerRequestDto customerRequestDto) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("User with ID " + id + " not found"));
+
+        customerRepository.findByEmail(customerRequestDto.email())
+                .filter(owner -> !id.equals(owner.getId()))
+                .ifPresent(owner -> {
+                    throw new ConflictException("Email already exists");
+                });
+
+        customerRepository.findByPhone(customerRequestDto.phone())
+                .filter(owner -> !id.equals(owner.getId()))
+                .ifPresent(owner -> {
+                    throw new ConflictException("Phone already exists");
+                });
+
+        customer.setName(customerRequestDto.name());
+        customer.setPhone(customerRequestDto.phone());
+        customer.setEmail(customerRequestDto.email());
+
+        customerRepository.save(customer);
+
+        return customerToResponse(customer);
+    }
+
+    private CustomerResponseDTO customerToResponse(Customer customer) {
         return new CustomerResponseDTO(
                 customer.getId(),
                 customer.getName(),

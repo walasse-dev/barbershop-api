@@ -13,6 +13,7 @@ import java.time.LocalDate;
 @Table(name = "customers")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
+@Setter
 public class Customer extends Person {
 
     @NotNull(message = "Registration date is required")

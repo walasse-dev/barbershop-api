@@ -43,8 +43,13 @@ public class CustomerService {
         return toResponse(customer);
     }
 
-    public Page<CustomerResponseDTO> findAll(Pageable pageable) {
-        return customerRepository.findAll(pageable)
+    public Page<CustomerResponseDTO> findAll(String name, Pageable pageable) {
+        if (name == null || name.isBlank()) {
+            return customerRepository.findAll(pageable)
+                    .map(this::toResponse);
+        }
+
+        return customerRepository.findAllByNameContainingIgnoreCase(name.strip(), pageable)
                 .map(this::toResponse);
     }
 

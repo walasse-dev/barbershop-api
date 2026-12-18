@@ -7,6 +7,8 @@ import io.github.walasse_dev.barbershop_api.exception.BadRequestException;
 import io.github.walasse_dev.barbershop_api.exception.NotFoundException;
 import io.github.walasse_dev.barbershop_api.repository.ICustomerRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -31,20 +33,22 @@ public class CustomerService {
 
         customerRepository.save(customer);
 
-        return new CustomerResponseDTO(
-                customer.getId(),
-                customer.getName(),
-                customer.getPhone(),
-                customer.getEmail(),
-                customer.getRegistrationDate(),
-                customer.getLoyaltyPoints()
-        );
+        return toResponse(customer);
     }
 
     public CustomerResponseDTO findById(Long id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("User with ID " + id + " not found"));
 
+        return toResponse(customer);
+    }
+
+    public Page<CustomerResponseDTO> findAll(Pageable pageable) {
+        return customerRepository.findAll(pageable)
+                .map(this::toResponse);
+    }
+
+    private CustomerResponseDTO toResponse(Customer customer) {
         return new CustomerResponseDTO(
                 customer.getId(),
                 customer.getName(),

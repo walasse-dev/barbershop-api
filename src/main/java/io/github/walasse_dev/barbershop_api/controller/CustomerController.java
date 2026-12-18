@@ -5,6 +5,9 @@ import io.github.walasse_dev.barbershop_api.dto.response.CustomerResponseDTO;
 import io.github.walasse_dev.barbershop_api.service.CustomerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -30,5 +33,12 @@ public class CustomerController {
         return ResponseEntity.ok(customerService.findById(id));
     }
 
-    
+    @GetMapping
+    public Page<CustomerResponseDTO> findAll(
+            @PageableDefault(size = 10, sort = "id") Pageable pageable
+    ) {
+        return customerService.findAll(pageable);
+    }
+
+
 }

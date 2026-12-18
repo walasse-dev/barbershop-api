@@ -44,14 +44,23 @@ public class CustomerService {
         return customerToResponse(customer);
     }
 
-    public Page<CustomerResponseDTO> findAll(String name, Pageable pageable) {
-        if (name == null || name.isBlank()) {
-            return customerRepository.findAll(pageable)
-                    .map(this::customerToResponse);
+    public Page<CustomerResponseDTO> findAll(String name, Boolean active, Pageable pageable) {
+        boolean hasName = name != null && !name.isBlank();
+        Page<Customer> customers;
+
+        if (hasName && active != null) {
+            customers = customerRepository
+                    .findAllByNameStartingWithIgnoreCaseAndActive(name.strip(), active, pageable);
+        } else if (hasName) {
+            customers = customerRepository
+                    .findAllByNameStartingWithIgnoreCase(name.strip(), pageable);
+        } else if (active != null) {
+            customers = customerRepository.findAllByActive(active, pageable);
+        } else {
+            customers = customerRepository.findAll(pageable);
         }
 
-        return customerRepository.findAllByNameContainingIgnoreCase(name.strip(), pageable)
-                .map(this::customerToResponse);
+        return customers.map(this::customerToResponse);
     }
 
     public CustomerResponseDTO update(Long id, CustomerRequestDto customerRequestDto) {

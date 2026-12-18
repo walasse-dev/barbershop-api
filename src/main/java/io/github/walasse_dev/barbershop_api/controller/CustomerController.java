@@ -36,9 +36,10 @@ public class CustomerController {
     @GetMapping
     public Page<CustomerResponseDTO> findAll(
             @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "active", required = false) Boolean active,
             @PageableDefault(size = 10, sort = "id") Pageable pageable
     ) {
-        return customerService.findAll(name, pageable);
+        return customerService.findAll(name, active, pageable);
     }
 
     @PutMapping("/{id}")

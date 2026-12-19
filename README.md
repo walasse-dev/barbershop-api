@@ -41,13 +41,13 @@ Ferramentas previstas para etapas posteriores:
 - Docker para execução em containers.
 - GitHub Actions para automação de verificações.
 
-## Funcionalidades planejadas
+## Funcionalidades
 
 ### Clientes
 
-- [ ] Cadastro, consulta e atualização.
-- [ ] Listagem com paginação e filtros.
-- [ ] Desativação de cadastro.
+- [x] Cadastro, consulta e atualização.
+- [x] Listagem com paginação e filtros por nome e status.
+- [x] Ativação e desativação de cadastro.
 - [ ] Consulta ao histórico de agendamentos.
 - [ ] Consulta aos pontos de fidelidade.
 
@@ -225,8 +225,69 @@ Os testes serão implementados ao longo do desenvolvimento, com foco em:
 A documentação dos endpoints será disponibilizada com OpenAPI e Swagger UI
 em uma etapa posterior.
 
-Os exemplos de requisições, respostas e erros serão adicionados conforme
-as funcionalidades forem implementadas.
+### Clientes
+
+Com a API rodando localmente, use `http://localhost:8080` como URL base.
+
+| Método | Rota | Sucesso |
+|---|---|---|
+| `POST` | `/v1/customers` | `201 Created` com o cliente cadastrado |
+| `GET` | `/v1/customers/{id}` | `200 OK` com o cliente |
+| `GET` | `/v1/customers` | `200 OK` com a listagem paginada |
+| `PUT` | `/v1/customers/{id}` | `200 OK` com o cliente atualizado |
+| `PATCH` | `/v1/customers/{id}/activate` | `204 No Content` |
+| `PATCH` | `/v1/customers/{id}/deactivate` | `204 No Content` |
+
+#### Cadastro e atualização
+
+Envie `Content-Type: application/json` e os campos `name`, `phone` e `email` no corpo do `POST` ou do `PUT`.
+
+```json
+{
+  "name": "Ana Ribeiro",
+  "phone": "85955550101",
+  "email": "ana.ribeiro@example.com"
+}
+```
+
+Exemplo de resposta do cadastro:
+
+```json
+{
+  "id": 1,
+  "name": "Ana Ribeiro",
+  "phone": "85955550101",
+  "email": "ana.ribeiro@example.com",
+  "registrationDate": "2026-12-17",
+  "loyaltyPoints": 0,
+  "active": true
+}
+```
+
+A API define a data de cadastro, inicializa os pontos em zero e cria o cliente como ativo. O `PUT` atualiza nome, telefone e e-mail, preservando os demais campos.
+
+#### Listagem paginada
+
+```http
+GET /v1/customers?name=ana&active=true&page=0&size=10
+```
+
+| Parâmetro | Comportamento |
+|---|---|
+| `name` | Opcional. Filtra pelo início do nome, sem distinguir maiúsculas de minúsculas. |
+| `active` | Opcional. Use `true` para ativos ou `false` para inativos. Ao omitir, a lista inclui ambos. |
+| `page` | Número da página, começando em `0`. O padrão é `0`. |
+| `size` | Quantidade máxima de clientes por página. O padrão é `10`. |
+
+Quando enviados juntos, `name` e `active` precisam corresponder ao mesmo cliente. A ordenação padrão é por `id` crescente. A resposta traz os clientes em `content` e os totais em `totalElements` e `totalPages`. Uma busca sem correspondências retorna `200 OK` com `content: []`.
+
+#### Ativação, desativação e erros
+
+Os dois endpoints de status dispensam corpo na requisição e preservam o cadastro. Repetir a operação para um cliente que já está no estado solicitado retorna `204 No Content`.
+
+- `400 Bad Request` no cadastro quando o e-mail já está em uso.
+- `404 Not Found` quando o ID não existe na consulta, atualização, ativação ou desativação.
+- `409 Conflict` na atualização quando o e-mail ou telefone pertence a outro cliente. O cliente pode manter os próprios dados de contato.
 
 ## Escopo inicial
 
